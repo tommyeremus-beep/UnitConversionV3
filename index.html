@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#121212"><title>Unit Converter</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.svg"><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#121212;color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:20px 10px}main{max-width:720px;margin:0 auto}h1{font-size:24px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.column{background:#1e1e1e;border-radius:12px;padding:14px 6px}h2{font-size:clamp(12px,3.5vw,16px);margin:0 0 14px}input{width:100%;min-width:0;background:#292929;color:white;border:1px solid #555;border-radius:8px;padding:12px 3px;font:inherit;font-size:clamp(16px,4.5vw,24px);text-align:center;appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input:focus{outline:2px solid #9aa8b8;outline-offset:1px}label{display:block;color:#bbb;font-size:14px;margin-top:5px}.arrow{margin:15px 0;font-size:24px;color:#aaa}
+</style></head><body><main><h1>Unit Converter</h1><div class="grid" id="grid"></div></main><script>
+const units=[['Distance','km','mi',1/1.609344],['Weight','kg','lbs',1/0.45359237],['Speed','kph','mph',1/1.609344]];
+units.forEach(([name,a,b,f],i)=>{
+const col=document.createElement('section');col.className='column';
+const h=document.createElement('h2');h.textContent=name;col.append(h);
+const field=(u,k)=>{const input=document.createElement('input');input.type='number';input.inputMode='decimal';input.step='any';input.id='u'+i+k;input.autocomplete='off';const label=document.createElement('label');label.htmlFor=input.id;label.textContent=u;col.append(input,label);return input;};
+const x=field(a,0);const arrow=document.createElement('div');arrow.className='arrow';arrow.textContent='↕';arrow.setAttribute('aria-hidden','true');col.append(arrow);const y=field(b,1);
+const convert=(source,target,m)=>{const v=source.valueAsNumber;target.value=source.value!==''&&Number.isFinite(v*m)?String(Number((v*m).toFixed(2))):'';};
+x.addEventListener('input',()=>convert(x,y,f));y.addEventListener('input',()=>convert(y,x,1/f));document.getElementById('grid').append(col);
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(console.error);}
+</script></body></html>
